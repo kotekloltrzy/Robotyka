@@ -35,12 +35,14 @@ double heurestyka_f(int poz_x, int poz_y, int cel_x, int cel_y){
         return sqrt(pow(poz_x - cel_x, 2) + pow(poz_y - cel_y, 2));
     }
 
+// algorytm A*
+
 Robot* AGwiazdka(vector<vector<int>>&grid, int startX, int startY, int celX, int celY){
     vector<vector<double>> najtaniej(20, vector<double>(20, 1e9));
-    auto cmp = [](Robot* a, Robot* b){
+    auto porownaj_koszt = [](Robot* a, Robot* b){
         return a->getPelenKoszt() > b->getPelenKoszt();
     };
-    priority_queue<Robot*, vector<Robot*>, decltype(cmp)>doSprawdzenia(cmp);
+    priority_queue<Robot*, vector<Robot*>, decltype(porownaj_koszt)>doSprawdzenia(porownaj_koszt);
     set<pair<int,int>> odwiedzone;
 
     Robot* start = new Robot(
@@ -55,45 +57,47 @@ Robot* AGwiazdka(vector<vector<int>>&grid, int startX, int startY, int celX, int
 
     while(!doSprawdzenia.empty())
     {
-        Robot* current = doSprawdzenia.top();
+        Robot* temp = doSprawdzenia.top();
         doSprawdzenia.pop();
 
-        if(current->getX() == celX && current->getY() == celY)
-            return current;
+        if(temp->getX() == celX && temp->getY() == celY)
+            return temp;
 
-        odwiedzone.insert({current->getX(), current->getY()});
+        odwiedzone.insert({temp->getX(), temp->getY()});
         int kierunek_x[4] = {1,-1,0,0};
         int kierunek_y[4] = {0,0,1,-1};
 
         for(int i = 0; i < 4; i++)
         {
-            int nowy_x = current->getX() + kierunek_x[i];
-            int nowy_y = current->getY() + kierunek_y[i];
+            int nowy_x = temp->getX() + kierunek_x[i];
+            int nowy_y = temp->getY() + kierunek_y[i];
 
             if(nowy_x < 0 || nowy_y < 0 || nowy_x >=20 || nowy_y>=20) continue;
             if (grid[nowy_x][nowy_y]==5)continue;
             if(odwiedzone.count({nowy_x, nowy_y})) continue;
 
-            double koszt = current->getKoszt() + 1;
+            double koszt = temp->getKoszt() + 1;
             if(koszt >= najtaniej[nowy_x][nowy_y]) continue;
             najtaniej[nowy_x][nowy_y] = koszt;
             double heurestyka = heurestyka_f(nowy_x, nowy_y, celX, celY);
 
             Robot* child = new Robot(nowy_x, nowy_y, koszt, heurestyka);
-            current->addChild(child);
+            temp->addChild(child);
             doSprawdzenia.push(child);
         }
     }
     return nullptr;
 }
 
-void oznaczTrase(vector<vector<int>>& grid, Robot* goal)
+// kolorowanie gridu
+
+void oznaczTrase(vector<vector<int>>& grid, Robot* cel)
 {
-    Robot* current = goal;
-    while(current)
+    Robot* temp = cel;
+    while(temp)
     {
-        grid[current->getX()][current->getY()] = 3;
-        current = current->getParent();
+        grid[temp->getX()][temp->getY()] = 3;
+        temp = temp->getParent();
     }
 }
 

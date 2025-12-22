@@ -32,7 +32,9 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="include/Robot.h" />
 		<Unit filename="main.cpp" />
+		<Unit filename="src/Robot.cpp" />
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>
