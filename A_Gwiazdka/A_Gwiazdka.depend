@@ -1,0 +1,16 @@
+# depslib dependency file v1.0
+1766397386 source:d:\174748\a_gwiazdka\main.cpp
+	<iostream>
+	<fstream>
+	<vector>
+	<cmath>
+	<queue>
+	<set>
+	"include/Robot.h"
+
+1766395555 d:\174748\a_gwiazdka\include\robot.h
+	<vector>
+
+1766395552 source:d:\174748\a_gwiazdka\src\robot.cpp
+	"Robot.h"
+
